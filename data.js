@@ -3,7 +3,7 @@
    Inventory works like a stock book: every piece in or out is a log line, and the counts always
    equal the log. A held registration reserves pieces; paying takes them out of stock. */
 (function(){
-  var KEY='socajumbies-v2';
+  var KEY='socajumbies-v3';
   var H=36e5,D=864e5,now=Date.now();
   var OPENING=[
     {name:'Band T-shirt',sizes:{XS:10,S:20,M:30,L:30,XL:20,XXL:10}},
@@ -16,26 +16,27 @@
     var d={
       season:{
         year:2027,
-        theme:'Bubble Bath',
-        tagline:'Foam cannons, soap suds and soca till the sun comes up.',
-        desc:'This year the whole band gets washed. Foam cannons on the truck, bubble stations down the road, and paint that comes off in the suds.',
+        theme:'Bubble Jam',
+        place:'Tunapuna',
+        tagline:'Foam cannons, paint and soca through Tunapuna till the sun comes up.',
+        desc:'Two foam cannons on the music truck, paint and powder in pink and aqua, and a whole band chipping through the suds from 2 AM to sunrise.',
         date:'2027-02-08T02:00:00-04:00'
       },
       rules:{deposit:250,holdMin:15,maxPer:4,usdRate:6.8,balanceDue:'31 January'},
       packages:[
-        {name:'Suds',price:540,stock:150,sold:108,open:true,perks:['Band outfit: T-shirt, bikini, monokini or shorts','Foam, paint and powder','Drinks all morning','Rope security and first aid']},
-        {name:'Full Lather',price:840,stock:250,sold:226,open:true,perks:['Everything in Suds','Goggles and bandana','Breakfast at the finish','Your photos from the road']},
-        {name:'Bath House VIP',price:1350,stock:60,sold:60,open:true,perks:['Everything in Full Lather','Front section, behind the truck','Premium drinks bar','Private washrooms','Band pack delivered to you']}
+        {name:'Splash',price:540,stock:150,sold:108,open:true,perks:['Band outfit: T-shirt, bikini, monokini or shorts','Foam, paint and powder','Drinks all morning','Rope security and first aid']},
+        {name:'Full Jam',price:840,stock:250,sold:226,open:true,perks:['Everything in Splash','Goggles and bandana','Breakfast at the finish','Your photos from the road']},
+        {name:'VIP Bubble Deck',price:1350,stock:60,sold:60,open:true,perks:['Everything in Full Jam','Front section, behind the truck','Premium drinks bar','Private washrooms','Band pack delivered to you']}
       ],
       inventory:[],
       log:[],
       regs:[
-        {ref:'SJ-4772',name:'Kezia Charles',phone:'8683916058',verified:true,pack:'Full Lather',outfits:[o('Bikini','L'),o('Bikini','L')],crew:2,currency:'TTD',plan:'full',method:'card',paid:1680,total:1680,status:'paid',at:now-10*D},
-        {ref:'SJ-4788',name:'Marcus Fortune',phone:'8687273364',verified:true,pack:'Suds',outfits:[o('Shorts','XXL'),o('Band T-shirt','L'),o('Band T-shirt','M')],crew:3,currency:'TTD',plan:'deposit',method:'card',paid:0,total:1620,status:'expired',at:now-8*D},
-        {ref:'SJ-4809',name:'Darren Ramdass',phone:'8686550127',verified:true,pack:'Bath House VIP',outfits:[o('Shorts','XL'),o('Bikini','L'),o('Bikini','L'),o('Monokini','M')],crew:4,currency:'USD',plan:'full',method:'card',paid:5400,total:5400,status:'paid',at:now-5*D},
-        {ref:'SJ-4817',name:'Shania Baptiste',phone:'8683028841',verified:true,pack:'Suds',outfits:[o('Monokini','S')],crew:1,currency:'TTD',plan:'full',method:'card',paid:540,total:540,status:'paid',at:now-3*D-6*H},
-        {ref:'SJ-4821',name:'Kerron Mohammed',phone:'8687142290',verified:true,pack:'Full Lather',outfits:[o('Band T-shirt','L'),o('Bikini','M')],crew:2,currency:'TTD',plan:'deposit',method:'card',paid:500,total:1680,status:'deposit',at:now-3*D},
-        {ref:'SJ-4796',name:'Aaliyah Joseph',phone:'8684897735',verified:true,pack:'Full Lather',outfits:[o('Bikini','M')],crew:1,currency:'TTD',plan:'deposit',method:'bank',paid:0,total:840,status:'held',expires:now+19*H,at:now-5*H}
+        {ref:'SJ-4772',name:'Kezia Charles',phone:'8683916058',verified:true,pack:'Full Jam',outfits:[o('Bikini','L'),o('Bikini','L')],crew:2,currency:'TTD',plan:'full',method:'card',paid:1680,total:1680,status:'paid',at:now-10*D},
+        {ref:'SJ-4788',name:'Marcus Fortune',phone:'8687273364',verified:true,pack:'Splash',outfits:[o('Shorts','XXL'),o('Band T-shirt','L'),o('Band T-shirt','M')],crew:3,currency:'TTD',plan:'deposit',method:'card',paid:0,total:1620,status:'expired',at:now-8*D},
+        {ref:'SJ-4809',name:'Darren Ramdass',phone:'8686550127',verified:true,pack:'VIP Bubble Deck',outfits:[o('Shorts','XL'),o('Bikini','L'),o('Bikini','L'),o('Monokini','M')],crew:4,currency:'USD',plan:'full',method:'card',paid:5400,total:5400,status:'paid',at:now-5*D},
+        {ref:'SJ-4817',name:'Shania Baptiste',phone:'8683028841',verified:true,pack:'Splash',outfits:[o('Monokini','S')],crew:1,currency:'TTD',plan:'full',method:'card',paid:540,total:540,status:'paid',at:now-3*D-6*H},
+        {ref:'SJ-4821',name:'Kerron Mohammed',phone:'8687142290',verified:true,pack:'Full Jam',outfits:[o('Band T-shirt','L'),o('Bikini','M')],crew:2,currency:'TTD',plan:'deposit',method:'card',paid:500,total:1680,status:'deposit',at:now-3*D},
+        {ref:'SJ-4796',name:'Aaliyah Joseph',phone:'8684897735',verified:true,pack:'Full Jam',outfits:[o('Bikini','M')],crew:1,currency:'TTD',plan:'deposit',method:'bank',paid:0,total:840,status:'held',expires:now+19*H,at:now-5*H}
       ]
     };
     // Opening stock 14 days ago, a restock of Bikini L, earlier sales, then the paid registrations above.

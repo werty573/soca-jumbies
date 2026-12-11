@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Register | Soca Jumbies J'ouvert 2027</title>
+<meta name="description" content="Register for Bubble Jam 2027. Verify your WhatsApp, pick your package and outfit, and lock your spot with a deposit.">
+<meta name="theme-color" content="#f3f3f1">
+<meta property="og:title" content="Register | Soca Jumbies J'ouvert 2027">
+<meta property="og:description" content="Register for Bubble Jam 2027. Verify your WhatsApp, pick your package and outfit, and lock your spot with a deposit.">
+<meta property="og:image" content="assets/bubble-jam-flyer.jpg">
+<meta property="og:type" content="website">
+<link rel="icon" href="assets/mark.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600;700;800&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/lenis@1.3.4/dist/lenis.css">
+<link rel="stylesheet" href="css/site.css">
+<script src="https://unpkg.com/@phosphor-icons/web@2.1.1"></script>
+<script>(function(){var t=null;try{t=localStorage.getItem('sj-theme')}catch(e){}document.documentElement.dataset.theme=t==='dark'?'dark':'light'})();</script>
+
+</head>
+<body>
+<div id="top-sentinel" style="position:absolute;top:0;height:40px;width:1px"></div>
+<header class="bar">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="Soca Jumbies home"><img class="lg-light" src="assets/logo-ink.png" alt="Soca Jumbies" width="1452" height="676"><img class="lg-dark" src="assets/logo.png" alt="" width="1452" height="676"></a>
+    <ul class="nav"><li><a href="bubble-jam.html">This year</a></li><li><a href="packages.html">Packages</a></li><li><a href="gallery.html">Gallery</a></li><li><a href="band.html">The band</a></li><li><a href="faq.html">FAQ</a></li></ul>
+    <div class="bar-act">
+      <button class="round theme-btn" id="themeBtn" type="button" aria-label="Switch colour theme"><i class="ph ph-moon"></i><i class="ph ph-sun"></i></button>
+      <a class="btn btn-accent btn-sm reg" href="register.html">Register now<span class="isl"><i class="ph ph-arrow-up-right"></i></span></a>
+      <button class="round menu-btn" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="drawer"><i class="ph ph-list"></i></button>
+    </div>
+  </div>
+  <span class="progress" aria-hidden="true"></span>
+</header>
+<nav class="drawer" id="drawer" aria-label="Menu">
+  <a class="big" href="index.html"><span>Home</span></a><a class="big" href="bubble-jam.html"><span>This year</span></a><a class="big" href="packages.html"><span>Packages</span></a><a class="big" href="gallery.html"><span>Gallery</span></a><a class="big" href="band.html"><span>The band</span></a><a class="big" href="faq.html"><span>FAQ</span></a>
+  <a class="btn btn-accent" href="register.html">Register now<span class="isl"><i class="ph ph-arrow-up-right"></i></span></a>
+</nav>
+<main>
+
+<section class="phead" style="padding-bottom:0">
+  <canvas class="bubbles" aria-hidden="true"></canvas>
+  <div class="wrap reg-grid">
+    <div class="reg-side">
+      <span class="tag"><i class="ph-fill ph-ticket"></i>Registration open</span>
+      <h1 data-split="now" style="font-size:clamp(2.2rem,4vw,3.6rem)">Save your spot on the road</h1>
+      <p class="lead" style="margin-top:20px">Verify, choose, pay your deposit. Your receipt comes to WhatsApp.</p>
+      <ul class="rules">
+        <li><i class="ph-light ph-whatsapp-logo"></i><div><b>One registration per WhatsApp number</b><span>Verified with a 6-digit code.</span></div></li>
+        <li><i class="ph-light ph-users-three"></i><div><b>Up to <span data-r="maxPer">4</span> spots per number</b><span>So everyone gets a fair chance.</span></div></li>
+        <li><i class="ph-light ph-timer"></i><div><b>Held for <span data-r="holdMin">15</span> minutes</b><span>Unpaid spots go straight back on sale.</span></div></li>
+        <li><i class="ph-light ph-currency-circle-dollar"></i><div><b>Pay in TTD or USD</b><span>Local and overseas cards both work.</span></div></li>
+      </ul>
+      <div class="poster-mini"><img src="assets/bubble-jam-flyer.jpg" alt="The Bubble Jam poster" width="1080" height="1350"></div>
+    </div>
+    <div class="form" id="regForm">
+      <ol class="bar-steps" aria-hidden="true"><li class="on">Verify</li><li>Choose</li><li>Pay</li></ol>
+      <div class="step is-active" data-step="verify">
+        <div class="fgrid">
+          <div class="field full"><label for="fName">Full name</label><input id="fName" autocomplete="name" placeholder="As it appears on your ID"><p class="err"><i class="ph ph-warning-circle"></i>Please enter your name.</p></div>
+          <div class="field full"><label for="fPhone">WhatsApp number</label><input id="fPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="868 000 0000"><p class="help">We send your code and receipt here.</p><p class="err"><i class="ph ph-warning-circle"></i><span id="phoneErr">Enter a 7 or 10 digit number.</span></p></div>
+          <div class="field full" id="codeField" hidden><label for="fCode">6-digit code</label><input id="fCode" class="code-input" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="------"><p class="err"><i class="ph ph-warning-circle"></i>That code doesn't match. Check WhatsApp and try again.</p><p class="help">Didn't get it? <button type="button" class="link-btn" id="resendBtn" disabled>Resend in 30s</button></p><p class="demo-note"><i class="ph ph-info"></i><span>Demo mode: no message is really sent. Your code is <b id="demoCode">000000</b>.</span></p></div>
+        </div>
+        <p class="alert" id="dupAlert"><i class="ph ph-warning-circle"></i><span></span></p>
+        <div class="actions">
+          <button class="btn btn-accent" type="button" id="sendBtn">Send code<span class="isl"><span class="spin" aria-hidden="true"></span><i class="ph ph-whatsapp-logo"></i></span></button>
+          <button class="btn btn-accent" type="button" id="verifyBtn" hidden>Verify number<span class="isl"><span class="spin" aria-hidden="true"></span><i class="ph ph-arrow-right"></i></span></button>
+        </div>
+      </div>
+      <div class="step" data-step="choose">
+        <p class="verified"><i class="ph-fill ph-seal-check"></i><span id="verifiedTxt">Number verified</span></p>
+        <div class="fgrid">
+          <div class="field"><label for="fPack">Package</label><select id="fPack"><option value="">Choose a package</option></select><p class="err"><i class="ph ph-warning-circle"></i><span id="packErr">Pick a package.</span></p></div>
+          <div class="field"><label for="fCrew">How many spots?</label><select id="fCrew"></select><p class="help">Up to <span data-r="maxPer">4</span> per WhatsApp number.</p></div>
+          <div class="field full" id="outField"><span class="lbl">Outfit and size for each spot</span><div class="outfits" id="outfits"></div><p class="err"><i class="ph ph-warning-circle"></i><span id="outErr">Pick an outfit and size for every spot.</span></p><p class="help">Stock updates live. Sizes that run out can't be picked.</p></div>
+          <fieldset class="opts-wrap"><legend>How much do you want to pay now?</legend><div class="opts">
+            <label class="opt"><input type="radio" name="plan" value="deposit" checked><i class="ph-light ph-coins"></i><b>Deposit</b><small id="depTxt">TT$250 a spot now</small></label>
+            <label class="opt"><input type="radio" name="plan" value="full"><i class="ph-light ph-wallet"></i><b>Pay in full</b><small>Done in one go</small></label></div></fieldset>
+          <div class="row-between"><span class="lbl">Currency</span><div class="seg sm" role="group" aria-label="Currency"><button type="button" aria-pressed="true" data-cur="TTD">TTD</button><button type="button" aria-pressed="false" data-cur="USD">USD</button></div></div>
+          <div class="summary" id="sumChoose"></div>
+        </div>
+        <div class="actions"><button class="btn btn-accent" type="button" id="holdBtn">Hold my spots<span class="isl"><span class="spin" aria-hidden="true"></span><i class="ph ph-lock-key"></i></span></button></div>
+      </div>
+      <div class="step" data-step="pay">
+        <div class="hold"><p><b>Your spots are held</b><br>Pay before the timer runs out.</p><span class="t" id="holdT">15:00</span></div>
+        <div class="fgrid">
+          <fieldset class="opts-wrap"><legend>How do you want to pay?</legend><div class="opts">
+            <label class="opt"><input type="radio" name="method" value="card" checked><i class="ph-light ph-credit-card"></i><b>Card online</b><small>Confirmed instantly. Local and overseas cards.</small></label>
+            <label class="opt"><input type="radio" name="method" value="bank"><i class="ph-light ph-bank"></i><b>Bank transfer</b><small>Held 24 hours while the band confirms it.</small></label></div></fieldset>
+          <div class="summary" id="sumPay"></div>
+        </div>
+        <div class="actions"><button class="link-btn" type="button" id="cancelHold">Release my hold</button><button class="btn btn-accent" type="button" id="payBtn"><span id="payLbl">Pay now</span><span class="isl"><span class="spin" aria-hidden="true"></span><i class="ph ph-lock-simple"></i></span></button></div>
+      </div>
+      <div class="step done" data-step="done" role="status" aria-live="polite">
+        <i class="ph-fill ph-check-circle"></i>
+        <h3 id="doneTitle">You're in</h3>
+        <p id="doneText"></p>
+        <dl class="receipt" id="receipt"></dl>
+        <div class="wa"><div class="wa-head"><i class="ph-fill ph-whatsapp-logo"></i><span>Sent to your WhatsApp</span></div><div class="wa-msg" id="waMsg"></div><div class="wa-meta"><span id="waTime">now</span><i class="ph ph-checks"></i></div></div>
+        <p class="pay-note" id="payNote"><i class="ph ph-lock-simple"></i><span>Demo checkout. On the live site, card payments open a secure local checkout and the money goes straight to the band.</span></p>
+        <button class="btn btn-line" type="button" id="againBtn">Start a new registration</button>
+      </div>
+    </div>
+  </div>
+</section>
+<div style="height:clamp(40px,6vw,80px)"></div>
+
+</main>
+<footer>
+  <div class="wrap foot">
+    <div>
+      <img class="fl lg-light" src="assets/logo-ink.png" alt="Soca Jumbies" width="1452" height="676"><img class="fl lg-dark" src="assets/logo.png" alt="" width="1452" height="676">
+      <p style="margin-top:16px;max-width:34ch">A J'ouvert band from Tunapuna. A new theme every year, the same jumbie spirit.</p>
+      <div class="socials">
+        <a class="round" href="#" aria-label="Instagram"><i class="ph ph-instagram-logo"></i></a>
+        <a class="round" href="#" aria-label="TikTok"><i class="ph ph-tiktok-logo"></i></a>
+        <a class="round" href="https://wa.me/18687156062" aria-label="WhatsApp" target="_blank" rel="noopener"><i class="ph ph-whatsapp-logo"></i></a>
+      </div>
+    </div>
+    <div><h4>The band</h4><ul><li><a href="bubble-jam.html">This year</a></li><li><a href="packages.html">Packages</a></li><li><a href="gallery.html">Gallery</a></li><li><a href="band.html">About us</a></li></ul></div>
+    <div><h4>Help</h4><ul><li><a href="register.html">Register now</a></li><li><a href="faq.html">FAQ</a></li><li><a href="admin.html">Band admin</a></li></ul></div>
+    <div><h4>Contact</h4><ul><li><a href="https://wa.me/18687156062" target="_blank" rel="noopener">WhatsApp 868-715-6062</a></li><li>Tunapuna, Trinidad</li></ul></div>
+    <div class="legal"><p>Soca Jumbies J'ouvert <span data-s="year">2027</span>. Concept site.</p><p><a href="https://wa.me/18682591409" target="_blank" rel="noopener">Concept build by Portside Digital</a></p></div>
+  </div>
+</footer>
+<dialog class="lightbox" id="lightbox" aria-label="Photo">
+  <button class="round" type="button" id="lbClose" aria-label="Close photo"><i class="ph ph-x"></i></button>
+  <img id="lbImg" src="" alt=""><p id="lbCap"></p>
+</dialog>
+<script src="data.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/ScrollTrigger.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/SplitText.min.js"></script>
+<script src="https://unpkg.com/lenis@1.3.4/dist/lenis.min.js"></script>
+<script src="js/site.js"></script><script src="js/register.js"></script>
+</body>
+</html>
